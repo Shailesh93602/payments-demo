@@ -16,4 +16,12 @@ account's creation date, as "Member since <Month> <YYYY>", directly under the "U
 - Any change to the settings form fields or saving.
 
 ## Tests
-(filled in after generation)
+ContextQA requirement 462, suite 217, plan 217 (parallel 3). The sign-in prerequisite was swapped from the AI login to sign-in case 1203 (auth profile 5); the checks themselves are unchanged.
+
+| Criterion | Test case | Status | Run on the build |
+|---|---|---|---|
+| AC-1 | 1220 Verify Member Since Date Display on User Settings Page | kept | passed (result 2927) |
+| AC-2 | 1221 Verify Member Since Container Placement Relative to Heading and Form | kept | passed (result 2925) |
+| - | 2065 (generated) Format excludes day and relative time | discarded: duplicates AC-1's exact-text check | - |
+
+No criterion has a gap.
