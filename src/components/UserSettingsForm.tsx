@@ -26,8 +26,11 @@ const MarginHonoringDiv = styled("div")(({ theme }) => ({
   marginTop: theme.spacing(1),
 }));
 
-const phoneRegExp =
-  /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
+// Optional country code ("+1 "), an area or first group with or without brackets ("(415)" or "415"),
+// then one to four more digit groups, each optionally after a space or a dash.
+// For example: "(415) 555-0132", "+1 415 555 0132", "398-225-9900", "4155550132".
+// Every quantifier is bounded, so long input cannot make the check backtrack for a long time.
+export const phoneRegExp = /^(\+\d{1,3}[ -]?)?(\(\d{2,4}\)|\d{2,4})([ -]?\d{2,4}){1,4}$/;
 
 const DefaultPrivacyLevelValues = Object.values(DefaultPrivacyLevel);
 
